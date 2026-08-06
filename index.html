@@ -406,9 +406,10 @@ const Footprints = ({
 }));
 
 /* ---------------- plan data ---------------- */
-const STORE_KEY = "show-up-data-v1";
+const STORE_KEY = "show-up-data-v2";
 const START_WEIGHT = 304;
-const PLAN_START = new Date(2026, 5, 14);
+const PLAN_START = new Date(2026, 7, 3); // Mon Aug 3 2026 — the restart week
+
 const DAY_ORDER = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const DAY_LABEL = {
   sunday: "Sunday",
@@ -419,19 +420,21 @@ const DAY_LABEL = {
   friday: "Friday",
   saturday: "Saturday"
 };
-function buildDay(key, week, rmt) {
+const CORE = ["monday", "tuesday", "thursday", "friday"]; // the 4 real sessions
+
+function buildDay(key, week) {
   const extra = main => week >= 2 && main ? 1 : 0;
   const setsTxt = (base, reps, main) => `${base + extra(main)} × ${reps}`;
-  const rounds = n => week >= 3 && n === 3 ? 4 : n;
+  const rounds = () => week >= 3 ? 4 : 3;
   switch (key) {
-    case "sunday":
+    case "monday":
       return {
-        focus: "Gym A",
+        focus: "Gym A · Full Body",
         kind: "gym",
         items: [{
-          id: "tread",
-          name: "Treadmill walk",
-          target: "10 min",
+          id: "bike",
+          name: "Recumbent bike",
+          target: "5–8 min",
           kind: "warm"
         }, {
           id: "legpress",
@@ -440,7 +443,7 @@ function buildDay(key, week, rmt) {
           kind: "load"
         }, {
           id: "chestpress",
-          name: "Chest Press Machine",
+          name: "Chest Press",
           target: setsTxt(3, 10, true),
           kind: "load"
         }, {
@@ -458,66 +461,20 @@ function buildDay(key, week, rmt) {
           name: "Farmer Carry",
           target: "3 trips",
           kind: "load"
-        }, {
-          id: "bike",
-          name: "Bike — easy",
-          target: "5 min",
-          kind: "cool"
-        }]
-      };
-    case "tuesday":
-      return {
-        focus: "Gym B",
-        kind: "gym",
-        items: [{
-          id: "ellip",
-          name: "Elliptical",
-          target: "10 min",
-          kind: "warm"
-        }, {
-          id: "latpull",
-          name: "Lat Pulldown",
-          target: setsTxt(3, 10, true),
-          kind: "load"
-        }, {
-          id: "shoulderpress",
-          name: "DB Shoulder Press",
-          target: setsTxt(3, 10, true),
-          kind: "load"
-        }, {
-          id: "kbdl",
-          name: "Kettlebell Deadlift",
-          target: setsTxt(3, 10, true),
-          kind: "load"
-        }, {
-          id: "calf",
-          name: "Seated Calf Raise",
-          target: "3 × 15",
-          kind: "load"
-        }, {
-          id: "chop",
-          name: "Cable Woodchop",
-          target: "3 × 10/side",
-          kind: "load"
-        }, {
-          id: "bike",
-          name: "Bike",
-          target: "5 min",
-          kind: "cool"
         }]
       };
     case "thursday":
       return {
-        focus: "Gym C",
+        focus: "Gym B · Full Body",
         kind: "gym",
         items: [{
-          id: "tread",
-          name: "Treadmill",
-          target: "10 min",
+          id: "ellip",
+          name: "Elliptical",
+          target: "5–8 min",
           kind: "warm"
         }, {
-          id: "legpress",
-          name: "Leg Press",
+          id: "latpull",
+          name: "Lat Pulldown",
           target: setsTxt(3, 10, true),
           kind: "load"
         }, {
@@ -526,127 +483,104 @@ function buildDay(key, week, rmt) {
           target: setsTxt(3, 10, true),
           kind: "load"
         }, {
-          id: "seatedrow",
-          name: "Seated Row",
-          target: setsTxt(3, 10, true),
+          id: "glute",
+          name: "Glute Bridge / Hip Thrust",
+          target: setsTxt(3, 12, true),
           kind: "load"
         }, {
-          id: "glute",
-          name: "Glute Bridge Machine",
-          target: setsTxt(3, 12, true),
+          id: "shoulderpress",
+          name: "DB Shoulder Press",
+          target: setsTxt(3, 10, true),
           kind: "load"
         }, {
           id: "facepull",
           name: "Face Pull",
           target: "3 × 15",
           kind: "load"
-        }, {
-          id: "carry",
-          name: "Farmer Carry",
-          target: "3 trips",
-          kind: "load"
         }]
       };
-    case "monday":
-      if (rmt) return {
-        focus: "Home · RMT Flow",
-        kind: "home",
-        note: "10-minute flow · 4 lb club",
-        items: [{
-          id: "pendulum",
-          name: "Pendulums",
-          target: "flow",
-          kind: "move"
-        }, {
-          id: "sideswing",
-          name: "Side Swings",
-          target: "flow",
-          kind: "move"
-        }, {
-          id: "atw",
-          name: "Around the Worlds",
-          target: "flow",
-          kind: "move"
-        }, {
-          id: "walkswing",
-          name: "Walking Swings",
-          target: "flow",
-          kind: "move"
-        }]
-      };
-      return {
-        focus: "Home · Recovery",
-        kind: "home",
-        note: "Walk, then 2 rounds of the band circuit",
-        items: [{
-          id: "walk",
-          name: "Walk",
-          target: "10–20 min",
-          kind: "move"
-        }, {
-          id: "pullapart",
-          name: "Band Pull Apart",
-          target: "2 × 15",
-          kind: "move"
-        }, {
-          id: "bandrow",
-          name: "Band Row",
-          target: "2 × 15",
-          kind: "move"
-        }, {
-          id: "pallof",
-          name: "Pallof Press",
-          target: "2 × 10/side",
-          kind: "move"
-        }, {
-          id: "latwalk",
-          name: "Banded Lateral Walk",
-          target: "2 × 10/side",
-          kind: "move"
-        }]
-      };
-    case "wednesday":
+    case "tuesday":
       {
-        const r = rounds(3);
-        const base = [{
-          id: "kbdl",
-          name: "KB Deadlift",
-          target: `${r} × 10`,
-          kind: "load"
-        }, {
-          id: "goblet",
-          name: "KB Goblet Squat",
-          target: `${r} × 8`,
-          kind: "load"
-        }, {
-          id: "kbrow",
-          name: "KB Row",
-          target: `${r} × 10/side`,
-          kind: "load"
-        }, {
-          id: "carry",
-          name: "Farmer Carry",
-          target: "30 sec",
-          kind: "move"
-        }];
-        if (rmt) base.push({
-          id: "rmt",
-          name: "RMT Club finisher",
-          target: "5 min",
-          kind: "move"
-        });
+        const r = rounds();
         return {
-          focus: "Home · Movement",
+          focus: "Home A · Kettlebell + Ball",
           kind: "home",
-          note: `Kettlebell flow · ${r} rounds · keep it easy`,
-          items: base
+          note: `${r} rounds · kettlebells + 10 lb med ball`,
+          items: [{
+            id: "goblet",
+            name: "KB Goblet Squat",
+            target: `${r} × 10`,
+            kind: "load"
+          }, {
+            id: "kbdl",
+            name: "KB Deadlift",
+            target: `${r} × 10`,
+            kind: "load"
+          }, {
+            id: "bandrow",
+            name: "Band Row",
+            target: `${r} × 15`,
+            kind: "move"
+          }, {
+            id: "slam",
+            name: "Med Ball Slam",
+            target: `${r} × 10`,
+            kind: "move"
+          }, {
+            id: "pallof",
+            name: "Pallof Press",
+            target: `${r} × 10/side`,
+            kind: "move"
+          }, {
+            id: "cardio",
+            name: "Finish: walk 15–20 min or 3 × 2-min bag rounds",
+            target: "cardio",
+            kind: "move"
+          }]
         };
       }
     case "friday":
       return {
-        focus: "Active Recovery",
+        focus: "Home B · Clubs + Bands",
+        kind: "home",
+        note: "Flow style · weighted clubs, bands, kettlebell, med ball",
+        items: [{
+          id: "clubflow",
+          name: "Club Flow — pendulums, around-the-worlds, swings",
+          target: "8–10 min",
+          kind: "move"
+        }, {
+          id: "kbrow",
+          name: "KB Row",
+          target: "3 × 10/side",
+          kind: "load"
+        }, {
+          id: "pullapart",
+          name: "Band Pull-Apart",
+          target: "3 × 15",
+          kind: "move"
+        }, {
+          id: "twist",
+          name: "Med Ball Russian Twist",
+          target: "3 × 10/side",
+          kind: "move"
+        }, {
+          id: "press",
+          name: "KB / Band Overhead Press",
+          target: "3 × 8",
+          kind: "load"
+        }, {
+          id: "cardio",
+          name: "Finish: bag intervals or brisk 15 min walk",
+          target: "cardio",
+          kind: "move"
+        }]
+      };
+    case "wednesday":
+      return {
+        focus: "Recovery",
         kind: "active",
-        note: "",
+        note: "Keep the legs moving, mind the heel.",
         items: [{
           id: "walk",
           name: "Walk",
@@ -660,10 +594,13 @@ function buildDay(key, week, rmt) {
         }]
       };
     case "saturday":
-      {
-        const items = [{
+      return {
+        focus: "Optional",
+        kind: "active",
+        note: "Bonus movement if you've got it.",
+        items: [{
           id: "walk",
-          name: "Walk",
+          name: "Long walk or 3–4 bag rounds",
           target: "20–30 min",
           kind: "move"
         }, {
@@ -671,20 +608,25 @@ function buildDay(key, week, rmt) {
           name: "Stretch",
           target: "",
           kind: "move"
-        }];
-        if (rmt) items.push({
-          id: "rmtflow",
-          name: "RMT Recovery Flow",
-          target: "10–15 min",
+        }]
+      };
+    case "sunday":
+      return {
+        focus: "Rest + Weigh-in",
+        kind: "active",
+        note: "One number, same time each week. Then rest.",
+        items: [{
+          id: "weighin",
+          name: "Log Sunday weigh-in",
+          target: "",
           kind: "move"
-        });
-        return {
-          focus: "Active Recovery",
-          kind: "active",
-          note: "",
-          items
-        };
-      }
+        }, {
+          id: "rest",
+          name: "Rest & recover",
+          target: "",
+          kind: "move"
+        }]
+      };
     default:
       return {
         focus: "",
@@ -718,8 +660,7 @@ const DEFAULTS = {
   weights: {},
   done: {},
   body: {},
-  metrics: {},
-  rmt: false
+  metrics: {}
 };
 function loadData() {
   try {
@@ -787,18 +728,13 @@ function App() {
       [week]: v
     }
   }));
-  const toggleRmt = () => setData(p => ({
-    ...p,
-    rmt: !p.rmt
-  }));
   const days = DAY_ORDER.map(key => ({
     key,
-    ...buildDay(key, week, data.rmt)
+    ...buildDay(key, week)
   }));
-  const gymDays = days.filter(d => d.kind === "gym");
-  const gymDone = gymDays.filter(d => {
-    const lifts = d.items.filter(i => i.kind === "load");
-    return lifts.length > 0 && lifts.every(i => data.done[k(d.key, i.id)]);
+  const sessionsDone = CORE.filter(ck => {
+    const day = days.find(d => d.key === ck);
+    return day && day.items.length > 0 && day.items.every(i => data.done[k(ck, i.id)]);
   }).length;
   const proteinVals = DAY_ORDER.map(d => data.metrics[`w${week}:${d}`]?.protein).filter(x => x && +x > 0).map(Number);
   const avgProtein = proteinVals.length ? Math.round(proteinVals.reduce((a, b) => a + b, 0) / proteinVals.length) : null;
@@ -811,26 +747,25 @@ function App() {
     style: S.ironTop
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: S.kicker
-  }, "Month 1 · Build the habit"), /*#__PURE__*/React.createElement("div", {
+  }, "Restart · Build the habit"), /*#__PURE__*/React.createElement("div", {
     style: S.wordmark
   }, "SHOW ", /*#__PURE__*/React.createElement("span", {
     style: {
       color: "var(--energy)"
     }
-  }, "UP"))), /*#__PURE__*/React.createElement("button", {
-    style: S.rmtBtn(data.rmt),
-    onClick: toggleRmt
-  }, data.rmt ? "RMT clubs: on" : "RMT clubs: off")), /*#__PURE__*/React.createElement("div", {
+  }, "UP"))), /*#__PURE__*/React.createElement("div", {
+    style: S.splitBadge
+  }, "2 GYM", /*#__PURE__*/React.createElement("br", null), "2 HOME")), /*#__PURE__*/React.createElement("div", {
     style: S.scoreRow
   }, /*#__PURE__*/React.createElement("div", {
     style: S.scoreHero
   }, /*#__PURE__*/React.createElement("div", {
     style: S.scoreNum
-  }, gymDone, /*#__PURE__*/React.createElement("span", {
+  }, sessionsDone, /*#__PURE__*/React.createElement("span", {
     style: S.scoreDen
-  }, "/3")), /*#__PURE__*/React.createElement("div", {
+  }, "/4")), /*#__PURE__*/React.createElement("div", {
     style: S.scoreLbl
-  }, "Gym workouts", /*#__PURE__*/React.createElement("br", null), "this week")), /*#__PURE__*/React.createElement("div", {
+  }, "Sessions", /*#__PURE__*/React.createElement("br", null), "this week")), /*#__PURE__*/React.createElement("div", {
     style: S.scoreSide
   }, /*#__PURE__*/React.createElement(Stat, {
     label: "Avg protein",
@@ -923,6 +858,7 @@ function DayCard({
   const complete = total > 0 && done === total;
   const pct = total ? Math.round(done / total * 100) : 0;
   const m = data.metrics[`w${week}:${d.key}`] || {};
+  const isCore = CORE.includes(d.key);
   return /*#__PURE__*/React.createElement("section", {
     style: {
       ...S.card,
@@ -1015,7 +951,7 @@ function DayCard({
     }), /*#__PURE__*/React.createElement("span", {
       style: S.lb
     }, "lb")));
-  }), /*#__PURE__*/React.createElement("div", {
+  }), isCore && /*#__PURE__*/React.createElement("div", {
     style: S.logRow
   }, /*#__PURE__*/React.createElement(Flame, {
     size: 14,
@@ -1167,7 +1103,7 @@ function Sheet({
     style: S.sheetTitle
   }, "Track these four. Nothing else."), /*#__PURE__*/React.createElement("p", {
     style: S.sheetSub
-  }, "Hit them for a month and expect strength gains, more energy, less foot pain, and likely 8–15 lb of fat loss — without living in the gym."), [["3 gym workouts completed", "The whole game. Sun / Tue / Thu."], ["Average daily protein", "180–220g. Protein first, every meal."], ["5,000+ steps a day", "The 10-min walk after dinner does most of the work."], ["Body weight each Sunday", "Same time, same scale. One number a week."]].map(([t, s]) => /*#__PURE__*/React.createElement("div", {
+  }, "Hit them for a month and expect strength gains, more energy, less foot pain, and steady fat loss — without living in the gym."), [["4 sessions completed", "2 gym + 2 home each week. The whole game."], ["Average daily protein", "180–220g. Protein first, every meal."], ["5,000+ steps a day", "The 10-min walk after dinner does most of the work."], ["Body weight each Sunday", "Same time, same scale. One number a week."]].map(([t, s]) => /*#__PURE__*/React.createElement("div", {
     key: t,
     style: S.metricItem
   }, /*#__PURE__*/React.createElement(Check, {
@@ -1196,9 +1132,9 @@ function Sheet({
   }, s)))))));
 }
 const WEEK_HINTS = {
-  1: "Week 1 — learn the movements. Easy is the assignment.",
+  1: "Week 1 — just show up. Learn the movements, keep it easy.",
   2: "Week 2 — add one set to every main lift.",
-  3: "Week 3 — nudge the weight up. Leave 2–3 reps in the tank.",
+  3: "Week 3 — nudge the weight up, home rounds go to 4. Leave 2–3 reps in the tank.",
   4: "Week 4 — this is where people quit. You're not allowed to. Just execute."
 };
 const CSS = `
@@ -1257,20 +1193,16 @@ const S = {
     lineHeight: 1,
     letterSpacing: ".02em"
   },
-  rmtBtn: on => ({
+  splitBadge: {
     fontFamily: "var(--cond)",
-    fontSize: 12,
-    letterSpacing: ".06em",
-    textTransform: "uppercase",
-    padding: "6px 10px",
-    borderRadius: 999,
-    border: "1px solid",
-    borderColor: on ? "var(--energy)" : "#4A463E",
-    background: on ? "var(--energy)" : "transparent",
-    color: on ? "#231f17" : "#A9A399",
-    cursor: "pointer",
-    fontWeight: 600
-  }),
+    fontWeight: 700,
+    fontSize: 13,
+    letterSpacing: ".08em",
+    textAlign: "right",
+    color: "var(--energy)",
+    lineHeight: 1.15,
+    paddingTop: 4
+  },
   scoreRow: {
     display: "flex",
     gap: 14,
@@ -1557,7 +1489,7 @@ const S = {
   exName: {
     fontSize: 15,
     fontWeight: 500,
-    lineHeight: 1.2,
+    lineHeight: 1.25,
     color: "var(--ink)"
   },
   exNameDone: {
