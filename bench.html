@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Bench Card</title>
+<meta name="description" content="Courtside foul and timeout tracker for NFHS basketball." />
+<meta name="theme-color" content="#14120F" />
+<meta name="color-scheme" content="dark" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Bench Card" />
+<link rel="icon" href="data:image/png;base64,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" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<style>
+:root{
+  --bg:#14120F; --bg2:#1E1B16; --card:#26221C; --card2:#2F2A22;
+  --line:#3A342B; --text:#F5F1E8; --dim:#A79C89; --faint:#6E6555;
+  --ok:#4FB477; --amber:#F2A83B; --red:#E2493B; --orange:#F07524;
+  --us:#5AA9E6; --them:#C77DFF;
+  --tap:60px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  background:var(--bg); color:var(--text);
+  font:16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none; touch-action:manipulation;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button,input,textarea,select{font:inherit;color:inherit;}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;}
+.hidden{display:none !important;}
+.screen{max-width:900px;margin:0 auto;padding:10px 12px 40px;}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:30;background:var(--bg);
+  display:flex;align-items:center;gap:8px;
+  padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px;
+}
+.period{display:flex;align-items:center;gap:2px;background:var(--card);border-radius:12px;padding:4px;}
+.period button{width:44px;height:44px;font-size:20px;color:var(--dim);border-radius:9px;}
+.period button:active{background:var(--card2);}
+.period .plabel{min-width:64px;text-align:center;font-weight:800;font-size:20px;letter-spacing:.5px;}
+.hbtn{
+  height:52px;padding:0 14px;border-radius:12px;background:var(--card);
+  font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;
+}
+.hbtn:active{background:var(--card2);}
+.hbtn[disabled]{opacity:.35;}
+.spacer{flex:1;}
+
+/* ---------- timeouts ---------- */
+.block{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px;}
+.block h2{margin:0 0 8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--faint);font-weight:800;}
+.torow{display:flex;align-items:center;gap:10px;padding:10px 0;}
+.toleft{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;}
+.torow + .torow{border-top:1px solid var(--line);}
+.tname{flex:0 0 auto;font-weight:800;font-size:15px;letter-spacing:.5px;text-transform:uppercase;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tname.us{color:var(--us);} .tname.them{color:var(--them);}
+.pips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;}
+.pip{width:24px;height:24px;border-radius:50%;border:2px solid var(--faint);background:transparent;flex:0 0 auto;position:relative;}
+.pip.left{background:var(--ok);border-color:var(--ok);}
+.pip.left.short{background:transparent;border-color:var(--ok);box-shadow:inset 0 0 0 4px var(--ok);}
+.pip.spent{border-style:dashed;opacity:.5;}
+.pip.spent::after{content:"";position:absolute;inset:4px;border-radius:50%;}
+.tobtns{display:flex;gap:6px;flex:0 0 auto;}
+.tobtn{height:var(--tap);min-width:64px;padding:0 10px;border-radius:14px;background:var(--card);
+  border:1px solid var(--line);font-weight:800;font-size:16px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;line-height:1.05;}
+.tobtn small{font-size:10px;letter-spacing:.8px;color:var(--faint);font-weight:700;}
+.tobtn:active{background:var(--orange);border-color:var(--orange);color:#1A1005;}
+.tobtn:active small{color:#1A1005;}
+.tobtn[disabled]{opacity:.3;}
+.hint{font-size:11px;color:var(--faint);margin-top:6px;}
+
+/* ---------- team fouls ---------- */
+.tfrow{display:flex;align-items:center;gap:10px;padding:8px 0;}
+.tfrow .tname{width:74px;overflow:hidden;text-overflow:ellipsis;}
+.tfrow + .tfrow{border-top:1px solid var(--line);}
+.tfmid{flex:1;min-width:0;}
+.tfmid .big{font-size:26px;font-weight:800;line-height:1;}
+.tfmid .sub{font-size:11px;color:var(--faint);letter-spacing:.8px;text-transform:uppercase;margin-top:3px;}
+.chip{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.8px;}
+.chip.bonus{background:var(--amber);color:#1A1005;}
+.stepper{display:flex;gap:6px;}
+.stepper button{width:48px;height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+  font-size:22px;font-weight:800;}
+.stepper button:active{background:var(--card2);}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:8px;margin:14px 0 10px;}
+.tabs button{flex:1;height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+  font-weight:800;font-size:15px;letter-spacing:.5px;color:var(--dim);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;}
+.tabs button.on{color:#14120F;}
+.tabs button.on[data-team="us"]{background:var(--us);border-color:var(--us);}
+.tabs button.on[data-team="them"]{background:var(--them);border-color:var(--them);}
+
+/* ---------- players ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+.pcard{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;
+  padding:12px 12px 10px;text-align:left;min-height:118px;display:flex;flex-direction:column;
+  justify-content:space-between;}
+.pcard:active{transform:scale(.97);}
+.pcard .num{font-size:34px;font-weight:800;line-height:1;letter-spacing:-1px;padding-right:76px;}
+.pcard .nm{padding-right:76px;}
+.pcard .nm{font-size:13px;color:var(--dim);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fouls{display:flex;gap:5px;margin-top:10px;align-items:center;}
+.fp{width:16px;height:16px;border-radius:50%;border:2px solid var(--faint);}
+.fp.on{background:var(--text);border-color:var(--text);}
+.pcard.w1{border-color:var(--amber);background:#3A2E17;}
+.pcard.w1 .fp.on{background:var(--amber);border-color:var(--amber);}
+.pcard.w2{border-color:var(--red);background:#3E1F1A;}
+.pcard.w2 .fp.on{background:var(--red);border-color:var(--red);}
+.pcard.out{border-color:var(--red);background:#2A1614;opacity:.72;}
+.pcard.out .num,.pcard.out .nm{text-decoration:line-through;}
+.badge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;letter-spacing:1px;
+  padding:4px 7px;border-radius:8px;}
+.badge.w1{background:var(--amber);color:#1A1005;}
+.badge.w2{background:var(--red);color:#fff;}
+.badge.out{background:var(--red);color:#fff;}
+.minus{position:absolute;bottom:8px;right:8px;width:44px;height:44px;border-radius:12px;
+  background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:22px;font-weight:800;color:var(--dim);
+  display:flex;align-items:center;justify-content:center;}
+.minus:active{background:rgba(0,0,0,.6);}
+.addcard{border:2px dashed var(--line);border-radius:16px;min-height:118px;color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;background:transparent;}
+.addcard .plus{font-size:30px;line-height:1;}
+.addcard small{font-size:11px;color:var(--faint);font-weight:600;}
+.empty{color:var(--faint);font-size:14px;text-align:center;padding:22px 10px;grid-column:1/-1;}
+
+/* ---------- alerts ---------- */
+#alertLayer{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(8,7,5,.72);padding:24px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+#alertLayer.on{display:flex;}
+.alert{width:100%;max-width:460px;border-radius:24px;padding:26px 22px;text-align:center;
+  animation:pop .18s ease-out;border:3px solid;}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.alert .kick{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.85;}
+.alert .ttl{font-size:30px;font-weight:800;margin-top:8px;line-height:1.1;word-break:break-word;}
+.alert .big{font-size:44px;font-weight:900;margin-top:6px;line-height:1.05;letter-spacing:-1px;}
+.alert .sub{font-size:14px;margin-top:12px;opacity:.8;}
+.alert .tap{font-size:12px;margin-top:16px;letter-spacing:1.4px;text-transform:uppercase;opacity:.55;}
+.alert.amber{background:#3A2E17;border-color:var(--amber);color:#FFE9BF;}
+.alert.amber .big{color:#FFC048;}
+.alert.red{background:#40201B;border-color:var(--red);color:#FFD9D3;}
+.alert.red .big{color:#FF7060;}
+.alert.info{background:var(--card);border-color:var(--line);color:var(--text);}
+
+#toastLayer{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px;}
+.toast{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+  font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:100%;
+  animation:rise .18s ease-out;}
+.toast.amber{border-color:var(--amber);color:#FFE9BF;}
+@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ---------- sheets / setup ---------- */
+.sheet{position:fixed;inset:0;z-index:110;background:rgba(8,7,5,.72);display:flex;align-items:flex-end;justify-content:center;}
+.sheet-inner{background:var(--bg2);width:100%;max-width:640px;border-radius:22px 22px 0 0;border:1px solid var(--line);
+  max-height:92vh;overflow:auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom));
+  animation:slide .2s ease-out;}
+@keyframes slide{from{transform:translateY(24px)}to{transform:translateY(0)}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;
+  position:sticky;top:-16px;background:var(--bg2);padding:6px 0 10px;}
+.sheet-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:.3px;}
+.field{margin:14px 0;}
+.field label{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);
+  font-weight:800;margin-bottom:6px;}
+.field input[type=text],.field input[type=number],.field textarea{
+  width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 12px;font-size:17px;}
+.field textarea{min-height:150px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;line-height:1.5;}
+.field .note{font-size:12px;color:var(--faint);margin-top:6px;line-height:1.45;}
+.row2{display:flex;gap:10px;}
+.row2 .field{flex:1;}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:14px;
+  font-weight:800;font-size:16px;background:var(--card);border:1px solid var(--line);margin-top:10px;}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#1A1005;}
+.btn.danger{color:var(--red);border-color:#4A2620;}
+.btn:active{opacity:.85;}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);}
+.toggle span{font-weight:700;font-size:15px;}
+.toggle small{display:block;color:var(--faint);font-weight:500;font-size:12px;margin-top:3px;}
+.switch{width:58px;height:34px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+  position:relative;flex:0 0 auto;}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+  background:var(--faint);transition:transform .15s,background .15s;}
+.switch.on{background:#1F3D2C;border-color:var(--ok);}
+.switch.on::after{transform:translateX(24px);background:var(--ok);}
+.rules{font-size:12px;color:var(--faint);line-height:1.6;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;}
+.rules b{color:var(--dim);}
+
+/* ---------- keypad ---------- */
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.keypad button{height:64px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+  font-size:26px;font-weight:800;}
+.keypad button:active{background:var(--card2);}
+.kdisplay{background:var(--card);border:1px solid var(--line);border-radius:14px;height:76px;
+  display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;letter-spacing:2px;}
+.kdisplay.empty{color:var(--faint);}
+
+.brand{display:flex;align-items:center;gap:10px;margin:6px 0 18px;}
+.brand .dot{width:38px;height:38px;border-radius:50%;background:var(--orange);flex:0 0 auto;
+  box-shadow:inset 0 0 0 2px #14120F, inset 0 0 0 3px var(--orange);}
+.brand h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px;}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--faint);}
+</style>
+</head>
+<body>
+<!-- ===================== SETUP ===================== -->
+<section id="setup" class="screen hidden">
+  <div class="brand">
+    <div class="dot"></div>
+    <div>
+      <h1>Bench Card</h1>
+      <p>Fouls &amp; timeouts, courtside.</p>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label for="suName">Our team</label>
+      <input id="suName" type="text" placeholder="Our Team" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="stName">Opponent</label>
+      <input id="stName" type="text" placeholder="Opponent" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="suRoster">Our roster</label>
+    <textarea id="suRoster" placeholder="12 Smith&#10;23 Jones&#10;4 Davis" autocapitalize="words" autocorrect="off" spellcheck="false"></textarea>
+    <div class="note">One player per line: jersey number, then name (name optional). You can edit this any time from Settings.</div>
+  </div>
+
+  <div class="field">
+    <label for="stRoster">Opponent roster <span style="color:var(--faint)">— optional</span></label>
+    <textarea id="stRoster" placeholder="Leave blank — add their numbers during the game as they pick up fouls." autocapitalize="words" autocorrect="off" spellcheck="false"></textarea>
+  </div>
+
+  <button class="btn primary" id="startBtn">Start game</button>
+  <div class="rules" id="setupRules"></div>
+</section>
+
+<!-- ===================== GAME ===================== -->
+<section id="game" class="screen hidden">
+  <header>
+    <div class="period">
+      <button id="periodPrev" aria-label="Previous period">&#9664;</button>
+      <div class="plabel" id="periodLabel">Q1</div>
+      <button id="periodNext" aria-label="Next period">&#9654;</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="hbtn" id="undoBtn">&#8630; Undo</button>
+    <button class="hbtn" id="settingsBtn" aria-label="Settings">&#9881;</button>
+  </header>
+
+  <div class="block">
+    <h2>Timeouts left</h2>
+    <div id="toRows"></div>
+    <div class="hint">Tap a spent (dashed) dot to give a timeout back.</div>
+  </div>
+
+  <div class="block">
+    <h2 id="tfHead">Team fouls</h2>
+    <div id="tfRows"></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-team="us" class="on">Our Team</button>
+    <button data-team="them">Opponent</button>
+  </div>
+  <div class="grid" id="roster"></div>
+</section>
+
+<!-- ===================== OVERLAYS ===================== -->
+<div id="alertLayer"></div>
+<div id="toastLayer"></div>
+<div id="sheetLayer"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================ constants ============================ */
+  var KEY = 'benchcard.v1';
+  var DEF = {
+    full: 3,      // NFHS: 3 charged 60-second timeouts per regulation game
+    short: 2,     // NFHS: 2 charged 30-second timeouts per regulation game
+    otFull: 1,    // NFHS: 1 extra 60-second timeout per overtime period
+    foulOut: 5,   // NFHS: 5th personal foul disqualifies
+    bonusAt: 5,   // NFHS: bonus (2 shots) on the 5th team foul of a quarter
+    toWarn: 1,    // shout when a team is down to this many timeouts
+    sound: true,
+    wake: true
+  };
+
+  var state = null;
+  var history = [];
+  var alertQueue = [];
+  var alertTimer = null;
+
+  /* ============================ helpers ============================ */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function blankState() {
+    return {
+      v: 1, started: false, period: 1, tab: 'us',
+      settings: Object.assign({}, DEF),
+      teams: {
+        us:   { name: 'Our Team', players: [], fullUsed: 0, shortUsed: 0, teamFouls: 0 },
+        them: { name: 'Opponent', players: [], fullUsed: 0, shortUsed: 0, teamFouls: 0 }
+      }
+    };
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return blankState();
+      var s = JSON.parse(raw);
+      var base = blankState();
+      s.settings = Object.assign({}, DEF, s.settings || {});
+      ['us', 'them'].forEach(function (k) {
+        s.teams[k] = Object.assign({}, base.teams[k], (s.teams || {})[k] || {});
+        s.teams[k].players = (s.teams[k].players || []).map(function (p) {
+          return { id: p.id || uid(), num: String(p.num == null ? '' : p.num), name: p.name || '', fouls: +p.fouls || 0 };
+        });
+      });
+      s.period = +s.period || 1;
+      s.tab = s.tab === 'them' ? 'them' : 'us';
+      return s;
+    } catch (e) { return blankState(); }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* period + timeout math */
+  function periodLabel(p) { return p <= 4 ? 'Q' + p : 'OT' + (p - 4); }
+  function otGranted() { return Math.max(0, state.period - 4) * state.settings.otFull; }
+  function fullTotal() { return state.settings.full + otGranted(); }
+  function fullLeft(t) { return Math.max(0, fullTotal() - t.fullUsed); }
+  function shortLeft(t) { return Math.max(0, state.settings.short - t.shortUsed); }
+  function totalLeft(t) { return fullLeft(t) + shortLeft(t); }
+
+  function parseRoster(text) {
+    return String(text || '').split('\n').map(function (line) {
+      var s = line.trim();
+      if (!s) return null;
+      var m = s.match(/^#?\s*(\d{1,3})\s*[-.,)]?\s*(.*)$/);
+      if (m) return { num: String(parseInt(m[1], 10)), name: m[2].trim() };
+      return { num: '', name: s };
+    }).filter(Boolean);
+  }
+  function rosterText(t) {
+    return t.players.map(function (p) { return (p.num ? '#' + p.num : '') + (p.name ? ' ' + p.name : ''); })
+      .join('\n').replace(/^#/gm, '');
+  }
+  // Re-apply an edited roster, keeping foul counts for jersey numbers that stay.
+  function applyRoster(t, text) {
+    var old = t.players.slice();
+    t.players = parseRoster(text).map(function (r) {
+      var i = old.findIndex(function (p) { return p.num === r.num && r.num !== ''; });
+      var keep = i >= 0 ? old.splice(i, 1)[0] : null;
+      return { id: keep ? keep.id : uid(), num: r.num, name: r.name, fouls: keep ? keep.fouls : 0 };
+    });
+  }
+  function sortedPlayers(t) {
+    return t.players.slice().sort(function (a, b) {
+      var an = parseInt(a.num, 10), bn = parseInt(b.num, 10);
+      if (isNaN(an) && isNaN(bn)) return 0;
+      if (isNaN(an)) return 1;
+      if (isNaN(bn)) return -1;
+      return an - bn;
+    });
+  }
+
+  /* ============================ feedback ============================ */
+  var actx = null;
+  function tone(freq, start, dur, vol) {
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      var t0 = actx.currentTime + start;
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function buzz(kind) {
+    if (state.settings.sound) {
+      if (kind === 'crit') { tone(880, 0, 0.16, 0.35); tone(660, 0.19, 0.26, 0.35); }
+      else if (kind === 'warn') { tone(740, 0, 0.22, 0.3); }
+      else { tone(560, 0, 0.09, 0.18); }
+    }
+    if (navigator.vibrate) { try { navigator.vibrate(kind === 'crit' ? [40, 60, 40] : 35); } catch (e) {} }
+  }
+
+  function showAlert(a) { alertQueue.push(a); if (alertQueue.length === 1) paintAlert(); }
+  function paintAlert() {
+    var layer = $('alertLayer');
+    var a = alertQueue[0];
+    if (!a) { layer.className = ''; layer.innerHTML = ''; return; }
+    layer.innerHTML =
+      '<div class="alert ' + a.level + '">' +
+        '<div class="kick">' + esc(a.kicker) + '</div>' +
+        (a.title ? '<div class="ttl">' + esc(a.title) + '</div>' : '') +
+        '<div class="big">' + esc(a.big) + '</div>' +
+        (a.sub ? '<div class="sub">' + esc(a.sub) + '</div>' : '') +
+        '<div class="tap">Tap to dismiss</div>' +
+      '</div>';
+    layer.className = 'on';
+    buzz(a.level === 'red' ? 'crit' : a.level === 'amber' ? 'warn' : 'info');
+    clearTimeout(alertTimer);
+    alertTimer = setTimeout(dismissAlert, 6000);
+  }
+  function dismissAlert() {
+    clearTimeout(alertTimer);
+    alertQueue.shift();
+    paintAlert();
+  }
+  function clearAlerts() { alertQueue.length = 0; clearTimeout(alertTimer); paintAlert(); }
+
+  function toast(msg, cls) {
+    var d = document.createElement('div');
+    d.className = 'toast' + (cls ? ' ' + cls : '');
+    d.textContent = msg;
+    $('toastLayer').appendChild(d);
+    setTimeout(function () { d.remove(); }, 2600);
+  }
+
+  /* ============================ undo ============================ */
+  function commit(label) {
+    history.push({ snap: JSON.stringify(state), label: label });
+    if (history.length > 40) history.shift();
+  }
+  function undo() {
+    var h = history.pop();
+    if (!h) { toast('Nothing to undo'); return; }
+    state = JSON.parse(h.snap);
+    clearAlerts();
+    save(); render();
+    toast('Undid: ' + h.label);
+  }
+
+  /* ============================ actions ============================ */
+  function addFoul(key, id, delta) {
+    var t = state.teams[key];
+    var p = t.players.find(function (x) { return x.id === id; });
+    if (!p) return;
+    var next = clamp(p.fouls + delta, 0, state.settings.foulOut);
+    if (next === p.fouls) return;
+
+    commit((delta > 0 ? 'foul on ' : 'foul off ') + '#' + p.num);
+    p.fouls = next;
+    t.teamFouls = Math.max(0, t.teamFouls + (delta > 0 ? 1 : -1));
+    save(); render();
+
+    if (delta < 0) { toast('#' + p.num + ' back to ' + next + (next === 1 ? ' foul' : ' fouls')); return; }
+
+    var who = t.name.toUpperCase();
+    var label = '#' + p.num + (p.name ? '  ' + p.name : '');
+    var out = state.settings.foulOut;
+    if (next >= out) {
+      showAlert({ level: 'red', kicker: who, title: label, big: 'FOULED OUT',
+                  sub: out + ' fouls — must leave the game' });
+    } else if (next === out - 1) {
+      showAlert({ level: 'red', kicker: who, title: label, big: next + ' FOULS',
+                  sub: 'One away from fouling out' });
+    } else if (next === out - 2) {
+      showAlert({ level: 'amber', kicker: who, title: label, big: next + ' FOULS',
+                  sub: 'Foul trouble — two away' });
+    }
+    checkBonus(key, t.teamFouls);
+  }
+
+  function bumpTeamFouls(key, delta) {
+    var t = state.teams[key];
+    var next = Math.max(0, t.teamFouls + delta);
+    if (next === t.teamFouls) return;
+    commit('team foul ' + (delta > 0 ? '+1 ' : '-1 ') + t.name);
+    t.teamFouls = next;
+    save(); render();
+    if (delta > 0) checkBonus(key, next);
+  }
+
+  function checkBonus(key, count) {
+    if (count !== state.settings.bonusAt) return;
+    var shooter = key === 'us' ? state.teams.them.name : state.teams.us.name;
+    toast(state.teams[key].name + ': ' + count + ' team fouls — ' + shooter + ' in the bonus (2 shots)', 'amber');
+    buzz('warn');
+  }
+
+  function useTimeout(key, kind) {
+    var t = state.teams[key];
+    var left = kind === 'full' ? fullLeft(t) : shortLeft(t);
+    if (left <= 0) { toast('No ' + (kind === 'full' ? '60-second' : '30-second') + ' timeouts left'); return; }
+    commit('timeout ' + t.name);
+    if (kind === 'full') t.fullUsed++; else t.shortUsed++;
+    save(); render();
+
+    var rem = totalLeft(t);
+    var who = t.name.toUpperCase();
+    if (rem === 0) {
+      showAlert({ level: 'red', kicker: who, big: 'NO TIMEOUTS LEFT', sub: 'All timeouts are gone' });
+    } else if (rem <= state.settings.toWarn) {
+      showAlert({ level: 'amber', kicker: who, big: rem + (rem === 1 ? ' TIMEOUT LEFT' : ' TIMEOUTS LEFT'),
+                  sub: fullLeft(t) + ' full · ' + shortLeft(t) + ' thirty' });
+    } else {
+      toast(t.name + ': ' + rem + ' timeouts left (' + fullLeft(t) + ' full, ' + shortLeft(t) + ' × :30)');
+      buzz('info');
+    }
+  }
+
+  function restoreTimeout(key, kind) {
+    var t = state.teams[key];
+    if (kind === 'full' ? t.fullUsed <= 0 : t.shortUsed <= 0) return;
+    commit('timeout back ' + t.name);
+    if (kind === 'full') t.fullUsed--; else t.shortUsed--;
+    save(); render();
+    toast(t.name + ': timeout given back — ' + totalLeft(t) + ' left');
+  }
+
+  function setPeriod(p) {
+    p = clamp(p, 1, 12);
+    if (p === state.period) return;
+    var from = state.period;
+    commit('period ' + periodLabel(from));
+    state.period = p;
+    // NFHS: team fouls reset each quarter. Extra periods continue the 4th-quarter count.
+    if (p <= 4) { state.teams.us.teamFouls = 0; state.teams.them.teamFouls = 0; }
+    save(); render();
+    if (p >= 5 && from < 5) {
+      toast(periodLabel(p) + ': +' + state.settings.otFull + ' full timeout each, team fouls carry over', 'amber');
+    } else if (p <= 4) {
+      toast(periodLabel(p) + ' — team fouls reset');
+    } else {
+      toast(periodLabel(p));
+    }
+  }
+
+  function addPlayer(key, num, name) {
+    var t = state.teams[key];
+    if (!num && !name) return;
+    if (num && t.players.some(function (p) { return p.num === num; })) {
+      toast('#' + num + ' is already on the list');
+      return;
+    }
+    commit('added #' + num);
+    t.players.push({ id: uid(), num: num, name: name || '', fouls: 0 });
+    save(); render();
+    toast('Added #' + num + (name ? ' ' + name : '') + ' to ' + t.name);
+  }
+
+  function newGame(keepRosters) {
+    commit('new game');
+    var s = blankState();
+    s.started = true;
+    s.settings = Object.assign({}, state.settings);
+    ['us', 'them'].forEach(function (k) {
+      s.teams[k].name = state.teams[k].name;
+      if (keepRosters) {
+        s.teams[k].players = state.teams[k].players.map(function (p) {
+          return { id: p.id, num: p.num, name: p.name, fouls: 0 };
+        });
+      }
+    });
+    state = s;
+    clearAlerts(); save(); render();
+    toast('New game — Q1, everyone at zero fouls');
+  }
+
+  /* ============================ render ============================ */
+  function render() {
+    $('setup').classList.toggle('hidden', !!state.started);
+    $('game').classList.toggle('hidden', !state.started);
+    if (!state.started) { renderSetup(); return; }
+    $('periodLabel').textContent = periodLabel(state.period);
+    $('undoBtn').disabled = history.length === 0;
+    $('tfHead').textContent = 'Team fouls · ' + periodLabel(state.period);
+    renderTimeouts();
+    renderTeamFouls();
+    renderTabs();
+    renderRoster();
+  }
+
+  function renderSetup() {
+    $('suName').value = state.teams.us.name === 'Our Team' ? '' : state.teams.us.name;
+    $('stName').value = state.teams.them.name === 'Opponent' ? '' : state.teams.them.name;
+    $('suRoster').value = rosterText(state.teams.us);
+    $('stRoster').value = rosterText(state.teams.them);
+    $('setupRules').innerHTML = rulesHtml();
+  }
+
+  function rulesHtml() {
+    var s = state.settings;
+    return '<b>NFHS defaults</b> — ' + s.full + ' full (60-second) and ' + s.short +
+      ' thirty-second timeouts per game, unused ones carry over; +' + s.otFull +
+      ' full timeout each overtime. ' + s.foulOut + ' personal fouls disqualifies a player. ' +
+      'Bonus (2 shots) on the ' + s.bonusAt + 'th team foul of a quarter; team fouls reset each quarter ' +
+      'and carry over into overtime. Your state association may differ — all of these are editable in Settings.' +
+      '<br><br><b>Tip:</b> in Safari, tap Share → Add to Home Screen to run it full screen like an app. ' +
+      'Everything is saved on this device, so a lock screen or refresh never loses the game.';
+  }
+
+  function pipsHtml(key, t) {
+    var h = '';
+    var fl = fullLeft(t), fu = t.fullUsed, sl = shortLeft(t), su = t.shortUsed;
+    for (var i = 0; i < fl; i++) h += '<div class="pip left" title="60-second timeout"></div>';
+    for (var j = 0; j < fu; j++) h += '<button class="pip spent" data-act="restore" data-team="' + key + '" data-kind="full" aria-label="Give back a 60-second timeout"></button>';
+    if ((fl + fu) && (sl + su)) h += '<div style="width:6px"></div>';
+    for (var m = 0; m < sl; m++) h += '<div class="pip left short" title="30-second timeout"></div>';
+    for (var n = 0; n < su; n++) h += '<button class="pip spent" data-act="restore" data-team="' + key + '" data-kind="short" aria-label="Give back a 30-second timeout"></button>';
+    return h;
+  }
+
+  function renderTimeouts() {
+    $('toRows').innerHTML = ['us', 'them'].map(function (key) {
+      var t = state.teams[key];
+      return '<div class="torow">' +
+        '<div class="toleft">' +
+          '<div class="tname ' + key + '">' + esc(t.name) + '</div>' +
+          '<div class="pips">' + pipsHtml(key, t) + '</div>' +
+        '</div>' +
+        '<div class="tobtns">' +
+          '<button class="tobtn" data-act="use" data-team="' + key + '" data-kind="full"' + (fullLeft(t) ? '' : ' disabled') + '>60<small>FULL</small></button>' +
+          '<button class="tobtn" data-act="use" data-team="' + key + '" data-kind="short"' + (shortLeft(t) ? '' : ' disabled') + '>30<small>SHORT</small></button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function renderTeamFouls() {
+    var bonusAt = state.settings.bonusAt;
+    $('tfRows').innerHTML = ['us', 'them'].map(function (key) {
+      var t = state.teams[key];
+      var inBonus = t.teamFouls >= bonusAt;
+      var shooter = key === 'us' ? state.teams.them.name : state.teams.us.name;
+      var sub = inBonus ? shooter + ' shoots 2' : (bonusAt - t.teamFouls) + ' to bonus';
+      return '<div class="tfrow">' +
+        '<div class="tname ' + key + '">' + esc(t.name) + '</div>' +
+        '<div class="tfmid">' +
+          '<div class="big">' + t.teamFouls + (inBonus ? ' <span class="chip bonus">BONUS</span>' : '') + '</div>' +
+          '<div class="sub">' + esc(sub) + '</div>' +
+        '</div>' +
+        '<div class="stepper">' +
+          '<button data-act="tf" data-team="' + key + '" data-delta="-1" aria-label="Team foul minus one">&minus;</button>' +
+          '<button data-act="tf" data-team="' + key + '" data-delta="1" aria-label="Team foul plus one">+</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function renderTabs() {
+    Array.prototype.forEach.call($('tabs').children, function (b) {
+      var k = b.dataset.team;
+      b.classList.toggle('on', state.tab === k);
+      var t = state.teams[k];
+      var trouble = t.players.filter(function (p) { return p.fouls >= state.settings.foulOut - 2; }).length;
+      b.textContent = t.name + (trouble ? '  ⚠ ' + trouble : '');
+    });
+  }
+
+  function renderRoster() {
+    var key = state.tab, t = state.teams[key], out = state.settings.foulOut;
+    var html = sortedPlayers(t).map(function (p) {
+      var cls = 'pcard', badge = '';
+      if (p.fouls >= out) { cls += ' out'; badge = '<div class="badge out">OUT</div>'; }
+      else if (p.fouls === out - 1) { cls += ' w2'; badge = '<div class="badge w2">' + p.fouls + ' FOULS</div>'; }
+      else if (p.fouls === out - 2) { cls += ' w1'; badge = '<div class="badge w1">' + p.fouls + ' FOULS</div>'; }
+      var pips = '';
+      for (var i = 0; i < out; i++) pips += '<div class="fp' + (i < p.fouls ? ' on' : '') + '"></div>';
+      return '<button class="' + cls + '" data-act="foul" data-team="' + key + '" data-id="' + p.id + '">' +
+        badge +
+        '<div><div class="num">' + esc(p.num ? '#' + p.num : '–') + '</div>' +
+        '<div class="nm">' + esc(p.name || ' ') + '</div></div>' +
+        '<div class="fouls">' + pips + '</div>' +
+        '<span class="minus" data-act="unfoul" data-team="' + key + '" data-id="' + p.id + '" role="button" aria-label="Remove a foul">&minus;</span>' +
+        '</button>';
+    }).join('');
+    html += '<button class="addcard" data-act="add" data-team="' + key + '">' +
+      '<span class="plus">+</span><span>Add player</span><small>jersey number</small></button>';
+    if (!t.players.length) {
+      html = '<div class="empty">No players yet — add their numbers as they pick up fouls.</div>' + html;
+    }
+    $('roster').innerHTML = html;
+  }
+
+  /* ============================ sheets ============================ */
+  function closeSheet() { $('sheetLayer').innerHTML = ''; }
+  function openSheet(inner, wire) {
+    var layer = $('sheetLayer');
+    layer.innerHTML = '<div class="sheet"><div class="sheet-inner">' + inner + '</div></div>';
+    layer.querySelector('.sheet').addEventListener('click', function (e) {
+      if (e.target === this) closeSheet();
+    });
+    if (wire) wire(layer);
+    layer.querySelector('.sheet-inner').scrollTop = 0;
+  }
+
+  function openKeypad(opts) {
+    var num = '';
+    openSheet(
+      '<div class="sheet-head"><h2>' + esc(opts.title) + '</h2>' +
+      '<button class="hbtn" data-k="cancel">Cancel</button></div>' +
+      '<div class="kdisplay empty" id="kdisp">--</div>' +
+      '<div class="keypad">' +
+        [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
+        '<button data-k="back">&#9003;</button><button data-k="0">0</button><button data-k="clear">CLR</button>' +
+      '</div>' +
+      '<div class="field" style="margin-top:16px"><label for="kname">Name (optional)</label>' +
+      '<input id="kname" type="text" autocomplete="off" autocapitalize="words" /></div>' +
+      '<button class="btn primary" data-k="done">Add</button>',
+      function (layer) {
+        var disp = layer.querySelector('#kdisp');
+        function paint() {
+          disp.textContent = num || '--';
+          disp.classList.toggle('empty', !num);
+        }
+        layer.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-k]');
+          if (!b) return;
+          var k = b.dataset.k;
+          if (k === 'cancel') return closeSheet();
+          if (k === 'back') num = num.slice(0, -1);
+          else if (k === 'clear') num = '';
+          else if (k === 'done') {
+            var nm = (layer.querySelector('#kname').value || '').trim();
+            if (!num && !nm) return closeSheet();
+            closeSheet();
+            opts.onDone(num, nm);
+            return;
+          } else if (num.length < 3) num += k;
+          paint();
+        });
+      }
+    );
+  }
+
+  function openSettings() {
+    var s = state.settings;
+    function tog(id, on, label, note) {
+      return '<div class="toggle"><div><span>' + label + '</span><small>' + note + '</small></div>' +
+        '<button class="switch' + (on ? ' on' : '') + '" data-tog="' + id + '" role="switch" aria-checked="' + !!on + '"></button></div>';
+    }
+    openSheet(
+      '<div class="sheet-head"><h2>Settings</h2><button class="hbtn" data-s="close">Done</button></div>' +
+
+      '<div class="row2">' +
+        '<div class="field"><label for="setUsName">Our team</label><input id="setUsName" type="text" value="' + esc(state.teams.us.name) + '" /></div>' +
+        '<div class="field"><label for="setThemName">Opponent</label><input id="setThemName" type="text" value="' + esc(state.teams.them.name) + '" /></div>' +
+      '</div>' +
+      '<div class="field"><label for="setUsRoster">Our roster</label>' +
+        '<textarea id="setUsRoster">' + esc(rosterText(state.teams.us)) + '</textarea>' +
+        '<div class="note">One per line: number then name. Editing keeps the fouls already logged against each number.</div></div>' +
+      '<div class="field"><label for="setThemRoster">Opponent roster</label>' +
+        '<textarea id="setThemRoster">' + esc(rosterText(state.teams.them)) + '</textarea></div>' +
+      '<button class="btn primary" data-s="saveTeams">Save teams &amp; rosters</button>' +
+
+      '<div class="field" style="margin-top:26px"><label>Timeouts per game</label>' +
+        '<div class="row2">' +
+          '<div class="field"><label for="setFull">Full (60s)</label><input id="setFull" type="number" min="0" max="9" value="' + s.full + '" /></div>' +
+          '<div class="field"><label for="setShort">Thirty (:30)</label><input id="setShort" type="number" min="0" max="9" value="' + s.short + '" /></div>' +
+          '<div class="field"><label for="setOt">Each OT</label><input id="setOt" type="number" min="0" max="9" value="' + s.otFull + '" /></div>' +
+        '</div>' +
+        '<div class="note">NFHS: 3 full + 2 thirty-second, unused ones carry over, +1 full each overtime.</div>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<div class="field"><label for="setOut">Fouls to foul out</label><input id="setOut" type="number" min="2" max="9" value="' + s.foulOut + '" /></div>' +
+        '<div class="field"><label for="setBonus">Bonus at team foul</label><input id="setBonus" type="number" min="1" max="15" value="' + s.bonusAt + '" /></div>' +
+        '<div class="field"><label for="setWarn">Warn at TOs left</label><input id="setWarn" type="number" min="0" max="9" value="' + s.toWarn + '" /></div>' +
+      '</div>' +
+      '<div class="note">Full-screen warnings fire two fouls out (' + (s.foulOut - 2) + ') and one away (' + (s.foulOut - 1) + '), then again at foul-out.</div>' +
+      '<button class="btn primary" data-s="saveRules">Save rules</button>' +
+
+      tog('sound', s.sound, 'Alert sound', 'Beeps with every warning') +
+      tog('wake', s.wake, 'Keep screen awake', 'Stops the phone sleeping during the game') +
+
+      '<button class="btn" data-s="newgame" style="margin-top:24px">New game (keep rosters)</button>' +
+      '<button class="btn danger" data-s="wipe">Erase everything and start over</button>' +
+      '<div class="rules">' + rulesHtml() + '</div>',
+
+      function (layer) {
+        layer.addEventListener('click', function (e) {
+          var t = e.target.closest('[data-tog]');
+          if (t) {
+            var id = t.dataset.tog;
+            state.settings[id] = !state.settings[id];
+            t.classList.toggle('on', state.settings[id]);
+            t.setAttribute('aria-checked', String(state.settings[id]));
+            save();
+            if (id === 'wake') state.settings.wake ? requestWake() : releaseWake();
+            if (id === 'sound' && state.settings.sound) buzz('info');
+            return;
+          }
+          var b = e.target.closest('[data-s]');
+          if (!b) return;
+          var a = b.dataset.s;
+          if (a === 'close') { closeSheet(); return; }
+          if (a === 'saveTeams') {
+            commit('team edits');
+            state.teams.us.name = (layer.querySelector('#setUsName').value || '').trim() || 'Our Team';
+            state.teams.them.name = (layer.querySelector('#setThemName').value || '').trim() || 'Opponent';
+            applyRoster(state.teams.us, layer.querySelector('#setUsRoster').value);
+            applyRoster(state.teams.them, layer.querySelector('#setThemRoster').value);
+            save(); render(); closeSheet(); toast('Teams saved');
+            return;
+          }
+          if (a === 'saveRules') {
+            commit('rule edits');
+            var g = function (id, lo, hi, dflt) {
+              var v = parseInt(layer.querySelector(id).value, 10);
+              return isNaN(v) ? dflt : clamp(v, lo, hi);
+            };
+            state.settings.full = g('#setFull', 0, 9, DEF.full);
+            state.settings.short = g('#setShort', 0, 9, DEF.short);
+            state.settings.otFull = g('#setOt', 0, 9, DEF.otFull);
+            state.settings.foulOut = g('#setOut', 2, 9, DEF.foulOut);
+            state.settings.bonusAt = g('#setBonus', 1, 15, DEF.bonusAt);
+            state.settings.toWarn = g('#setWarn', 0, 9, DEF.toWarn);
+            state.teams.us.players.concat(state.teams.them.players).forEach(function (p) {
+              p.fouls = clamp(p.fouls, 0, state.settings.foulOut);
+            });
+            save(); render(); closeSheet(); toast('Rules saved');
+            return;
+          }
+          if (a === 'newgame') {
+            if (confirm('Start a new game? Fouls, timeouts and the period reset. Rosters stay.')) {
+              closeSheet(); newGame(true);
+            }
+            return;
+          }
+          if (a === 'wipe') {
+            if (confirm('Erase teams, rosters and this game from this device?')) {
+              try { localStorage.removeItem(KEY); } catch (e2) {}
+              history.length = 0;
+              state = blankState();
+              closeSheet(); clearAlerts(); save(); render();
+            }
+          }
+        });
+      }
+    );
+  }
+
+  /* ============================ screen wake ============================ */
+  var wakeLock = null;
+  function requestWake() {
+    if (!state.settings.wake || !('wakeLock' in navigator)) return;
+    navigator.wakeLock.request('screen').then(function (l) {
+      wakeLock = l;
+      l.addEventListener('release', function () { wakeLock = null; });
+    }).catch(function () {});
+  }
+  function releaseWake() { if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; } }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && state && state.started) requestWake();
+  });
+
+  /* ============================ events ============================ */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#alertLayer')) { dismissAlert(); return; }
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var a = b.dataset.act, key = b.dataset.team;
+    if (a === 'foul') addFoul(key, b.dataset.id, 1);
+    else if (a === 'unfoul') { e.stopPropagation(); addFoul(key, b.dataset.id, -1); }
+    else if (a === 'use') useTimeout(key, b.dataset.kind);
+    else if (a === 'restore') restoreTimeout(key, b.dataset.kind);
+    else if (a === 'tf') bumpTeamFouls(key, parseInt(b.dataset.delta, 10));
+    else if (a === 'add') {
+      openKeypad({
+        title: 'Add to ' + state.teams[key].name,
+        onDone: function (num, name) { addPlayer(key, num, name); }
+      });
+    }
+  });
+
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-team]');
+    if (!b) return;
+    state.tab = b.dataset.team;
+    save(); render();
+  });
+
+  $('periodPrev').addEventListener('click', function () { setPeriod(state.period - 1); });
+  $('periodNext').addEventListener('click', function () { setPeriod(state.period + 1); });
+  $('undoBtn').addEventListener('click', undo);
+  $('settingsBtn').addEventListener('click', openSettings);
+
+  $('startBtn').addEventListener('click', function () {
+    state.teams.us.name = ($('suName').value || '').trim() || 'Our Team';
+    state.teams.them.name = ($('stName').value || '').trim() || 'Opponent';
+    applyRoster(state.teams.us, $('suRoster').value);
+    applyRoster(state.teams.them, $('stRoster').value);
+    state.started = true;
+    state.period = 1;
+    history.length = 0;
+    save(); render(); requestWake();
+    buzz('info');
+  });
+
+  /* ============================ boot ============================ */
+  state = load();
+  render();
+  if (state.started) requestWake();
+})();
+</script>
+</body>
+</html>
