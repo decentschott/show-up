@@ -1,15 +1,15 @@
 # show-up
 
-Small, self-contained web apps served from GitHub Pages. Each one is a single
-HTML file with no build step and no network calls — open it, then use
-**Share → Add to Home Screen** in Safari to run it full screen like a native app.
+Two standalone apps. Each is a single HTML file with no build step, no
+dependencies and no network calls — open it, then use **Share → Add to Home
+Screen** in Safari to run it full screen like a native app. They share nothing
+but this repo and its GitHub Pages hosting.
 
-| App | File | What it does |
-| --- | --- | --- |
-| Show Up | [`index.html`](index.html) | Training tracker |
-| Bench Card | [`bench.html`](bench.html) | Courtside foul + timeout tracker for NFHS basketball |
+- **Show Up** — [`index.html`](index.html) — training tracker.
+- **Bench Coach** — [`bench-coach.html`](bench-coach.html) — courtside foul and
+  timeout tracker for NFHS basketball.
 
-## Bench Card
+## Bench Coach
 
 One tap per foul, one tap per timeout, for both benches.
 
